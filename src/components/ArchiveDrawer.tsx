@@ -115,7 +115,7 @@ export const ArchiveDrawer: React.FC<ArchiveDrawerProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="archive-drawer-title"
-          className="fixed inset-0 z-40 flex justify-end bg-[#07080B]/70 backdrop-blur-[2px]"
+          className="fixed inset-0 z-40 flex justify-end bg-[#2B1D22]/[0.48] backdrop-blur-[3px]"
         >
           <motion.aside
             initial={prefersReducedMotion ? { opacity: 0 } : { x: '100%' }}
@@ -126,7 +126,7 @@ export const ArchiveDrawer: React.FC<ArchiveDrawerProps> = ({
               ease: [0.22, 1, 0.36, 1],
             }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex h-full w-full max-w-[420px] flex-col border-l border-[#F4EFE6]/10 bg-[#101016] text-[#F4EFE6] shadow-[-20px_0_60px_rgba(0,0,0,0.65)]"
+            className="relative flex h-full w-full max-w-[420px] flex-col border-l border-[#F4EFE6]/[0.12] bg-[#24161C] text-[#F4EFE6] shadow-[-20px_0_60px_rgba(43,29,34,0.45)]"
           >
             {/* İnce nocturnal film greni */}
             <div
@@ -200,7 +200,7 @@ export const ArchiveDrawer: React.FC<ArchiveDrawerProps> = ({
                   return (
                     <div
                       key={note.id}
-                      className="group relative rounded-[6px] border border-[#F4EFE6]/[0.07] bg-[#16151C]/85 transition-colors hover:border-[#F4EFE6]/[0.18] hover:bg-[#1A1922]"
+                      className="group relative rounded-[6px] border border-[#F4EFE6]/[0.09] bg-[#2D1C23]/85 transition-colors hover:border-[#F4EFE6]/[0.2] hover:bg-[#35222A]"
                     >
                       <button
                         type="button"
@@ -287,7 +287,7 @@ export const ArchiveDrawer: React.FC<ArchiveDrawerProps> = ({
             </div>
 
             {/* Alt yedekleme ve içe aktarma alanı */}
-            <div className="relative border-t border-[#F4EFE6]/[0.08] bg-[#0D0E13] px-5 py-4 sm:px-6">
+            <div className="relative border-t border-[#F4EFE6]/[0.1] bg-[#1D1116] px-5 py-4 sm:px-6">
               {statusMessage && (
                 <p
                   className={`mb-3 font-sans text-[11px] tracking-[0.03em] ${

@@ -60,7 +60,7 @@ export const NoteCardModal: React.FC<NoteCardModalProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="note-card-signature"
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#07080B]/[0.78] px-4 py-6 backdrop-blur-[3px]"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#2B1D22]/[0.52] px-4 py-6 backdrop-blur-[4px]"
         >
           {/* Açılan notun arkasında yazarın renginde çok yumuşak ışık halesi */}
           <div

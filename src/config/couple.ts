@@ -11,8 +11,8 @@ export const COUPLE_CONFIG = {
   /** Başlığın altındaki şiirsel alt başlık */
   subtitle: 'Bizi biz yapan küçük ışıklar',
 
-  /** İlişki başlangıç tarihi (YYYY-AA-GG formatında) */
-  startDate: '2025-10-11',
+  /** İlişki başlangıç tarihi (YYYY-AA-GG formatında - 2026-11-27 itibarıyla 130 gün) */
+  startDate: '2026-07-20',
 
   /** Eşlerin isimleri, imza kalıpları ve ışık renkleri */
   authors: {

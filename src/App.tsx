@@ -184,16 +184,16 @@ export function App() {
   const isJarUncorked = Boolean(risingOrb || droppingOrbAuthor || selectedNote);
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden px-4 py-4 sm:px-8 sm:py-6">
+    <div className="relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden px-3 py-4 sm:px-8 sm:py-6">
       <BackgroundAtmosphere />
 
       {/* Üst Kısım: Minimal Başlık ve Sağ Üst İkonlar */}
-      <header className="relative z-20 mx-auto flex w-full max-w-5xl items-start justify-between gap-3">
+      <header className="relative z-20 mx-auto flex w-full max-w-6xl items-start justify-between gap-3">
         <div>
-          <h1 className="font-serif text-[1.6rem] font-normal leading-none tracking-[0.04em] text-[#F4EFE6] sm:text-[2.15rem]">
-            {COUPLE_CONFIG.title}
+          <h1 className="font-serif text-[1.45rem] font-normal leading-none tracking-[0.04em] text-[#2B1D22] sm:text-[1.85rem]">
+            Işık Kavanozu
           </h1>
-          <p className="mt-1.5 font-serif text-xs italic tracking-[0.04em] text-[#F4EFE6]/[0.58] sm:text-sm">
+          <p className="mt-1 font-serif text-xs italic tracking-[0.04em] text-[#2B1D22]/[0.72] sm:text-sm">
             {COUPLE_CONFIG.subtitle}
           </p>
         </div>
@@ -207,8 +207,8 @@ export function App() {
             title={isSoundOn ? 'Sesi kapat' : 'Atmosfer sesi'}
             className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors sm:h-10 sm:w-10 ${
               isSoundOn
-                ? 'border-[#E8B86D]/45 bg-[#E8B86D]/[0.12] text-[#F5D69E]'
-                : 'border-[#F4EFE6]/[0.12] bg-[#16141A]/60 text-[#F4EFE6]/65 hover:border-[#F4EFE6]/[0.28] hover:text-[#F4EFE6]'
+                ? 'border-[#2B1D22]/45 bg-[#2B1D22] text-[#F4EFE6]'
+                : 'border-[#2B1D22]/[0.2] bg-[#F4EFE6]/[0.35] text-[#2B1D22]/80 hover:border-[#2B1D22]/40 hover:bg-[#F4EFE6]/[0.6] hover:text-[#2B1D22]'
             }`}
           >
             {isSoundOn ? (
@@ -223,7 +223,7 @@ export function App() {
             onClick={() => setIsArchiveOpen(true)}
             aria-label="Işık Arşivi"
             title="Işık Arşivi"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F4EFE6]/[0.12] bg-[#16141A]/60 text-[#F4EFE6]/[0.68] transition-colors hover:border-[#F4EFE6]/[0.28] hover:text-[#F4EFE6] sm:h-10 sm:w-10"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2B1D22]/[0.2] bg-[#F4EFE6]/[0.35] text-[#2B1D22]/80 transition-colors hover:border-[#2B1D22]/40 hover:bg-[#F4EFE6]/[0.6] hover:text-[#2B1D22] sm:h-10 sm:w-10"
           >
             <BookOpen className="h-4 w-4" strokeWidth={1.6} />
           </button>
@@ -233,7 +233,7 @@ export function App() {
             onClick={() => setIsAddModalOpen(true)}
             aria-label="Yeni Işık Bırak"
             title="Yeni Işık Bırak"
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#E8B86D]/30 bg-[#16141A]/75 px-3 text-[#F5D69E] transition-colors hover:border-[#E8B86D]/60 hover:bg-[#E8B86D]/10 sm:h-10 sm:px-4"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#2B1D22]/[0.24] bg-[#2B1D22] px-3 text-[#F4EFE6] transition-colors hover:bg-[#3E2A31] sm:h-10 sm:px-4"
           >
             <Feather className="h-3.5 w-3.5" strokeWidth={1.65} />
             <span className="hidden font-sans text-[11px] font-medium tracking-[0.06em] sm:inline">
@@ -243,31 +243,56 @@ export function App() {
         </nav>
       </header>
 
-      {/* Merkez: İnteraktif Cam Kavanoz Sahnesi */}
-      <main className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center py-1">
-        <LoveJar
-          notes={notes}
-          isUncorked={isJarUncorked}
-          stirTick={stirTick}
-          risingOrbAuthor={risingOrb?.author ?? null}
-          risingOrbNoteId={risingOrb?.id ?? null}
-          droppingOrbAuthor={droppingOrbAuthor}
-          onJarClick={handleDrawNote}
-        />
+      {/* Merkez: Solda Kocaman Efe, Ortada Kalp Kavanoz, Sağda Kocaman Işıl */}
+      <main className="relative z-10 flex min-h-0 flex-1 items-center justify-center py-1">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-center gap-2 sm:gap-6 md:gap-10 lg:gap-14">
+          {/* Sol: Efe */}
+          <div className="flex flex-1 flex-col items-end justify-center text-right">
+            <span className="font-serif text-[clamp(2.1rem,7.2vw,6.8rem)] font-normal leading-[0.9] tracking-[0.03em] text-[#2B1D22] drop-shadow-[0_2px_14px_rgba(255,245,247,0.38)] select-none">
+              {COUPLE_CONFIG.authors.efe.name}
+            </span>
+            <span
+              aria-hidden="true"
+              className="mt-1.5 h-[2px] w-[min(10vw,56px)] rounded-full bg-[#4A6B87]/65 sm:mt-3"
+            />
+          </div>
+
+          {/* Merkez: Kalp Şeklinde İnteraktif Cam Kavanoz */}
+          <LoveJar
+            notes={notes}
+            isUncorked={isJarUncorked}
+            stirTick={stirTick}
+            risingOrbAuthor={risingOrb?.author ?? null}
+            risingOrbNoteId={risingOrb?.id ?? null}
+            droppingOrbAuthor={droppingOrbAuthor}
+            onJarClick={handleDrawNote}
+          />
+
+          {/* Sağ: Işıl */}
+          <div className="flex flex-1 flex-col items-start justify-center text-left">
+            <span className="font-serif text-[clamp(2.1rem,7.2vw,6.8rem)] font-normal leading-[0.9] tracking-[0.03em] text-[#2B1D22] drop-shadow-[0_2px_14px_rgba(255,245,247,0.38)] select-none">
+              {COUPLE_CONFIG.authors.isil.name}
+            </span>
+            <span
+              aria-hidden="true"
+              className="mt-1.5 h-[2px] w-[min(10vw,56px)] rounded-full bg-[#9A6B26]/70 sm:mt-3"
+            />
+          </div>
+        </div>
       </main>
 
       {/* Alt Kısım: Sade Kontroller & İlişki Sayacı */}
-      <footer className="relative z-20 mx-auto flex w-full max-w-2xl flex-col items-center gap-3.5 pb-1 sm:gap-4">
+      <footer className="relative z-20 mx-auto flex w-full max-w-2xl flex-col items-center gap-3 pb-1 sm:gap-4">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={handleDrawNote}
             disabled={Boolean(risingOrb) || notes.length === 0}
-            className="group inline-flex items-center gap-2.5 rounded-full border border-[#F4EFE6]/[0.22] bg-[#16141A]/70 px-5 py-2.5 font-serif text-[15px] tracking-[0.03em] text-[#F4EFE6] transition-all hover:border-[#E8B86D]/55 hover:bg-[#1B1921] hover:text-[#F5D69E] disabled:opacity-60 sm:px-6 sm:text-base"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-[#2B1D22]/[0.24] bg-[#F4EFE6]/[0.55] px-5 py-2.5 font-serif text-[15px] tracking-[0.03em] text-[#2B1D22] shadow-[0_6px_22px_rgba(88,44,58,0.12)] backdrop-blur-[2px] transition-all hover:border-[#2B1D22]/45 hover:bg-[#F4EFE6]/[0.82] disabled:opacity-60 sm:px-6 sm:text-base"
           >
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[#E8B86D] shadow-[0_0_8px_#E8B86D] transition-transform duration-300 group-hover:scale-125"
+              className="h-2 w-2 rounded-full bg-[#B86B63] shadow-[0_0_8px_rgba(184,107,99,0.75)] transition-transform duration-300 group-hover:scale-125"
             />
             <span>Kavanozdan Bir Not Çek</span>
           </button>
@@ -277,25 +302,25 @@ export function App() {
             onClick={handleStirJar}
             aria-label="Kavanozu karıştır"
             title="Karıştır"
-            className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[#F4EFE6]/[0.14] bg-[#16141A]/60 text-[#F4EFE6]/65 transition-all hover:border-[#89A8C2]/45 hover:text-[#B8D0E3] active:scale-95"
+            className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[#2B1D22]/[0.2] bg-[#F4EFE6]/[0.45] text-[#2B1D22]/80 transition-all hover:border-[#2B1D22]/45 hover:bg-[#F4EFE6]/[0.78] hover:text-[#2B1D22] active:scale-95"
           >
             <Wind className="h-4 w-4" strokeWidth={1.6} />
           </button>
         </div>
 
-        {/* İlişki sayacı ve ince iki renk ışık göstergesi */}
+        {/* İlişki sayacı */}
         <div className="flex items-center gap-3 text-center">
           <span
             aria-hidden="true"
-            className="h-1 w-1 rounded-full bg-[#89A8C2]/70"
+            className="h-1.5 w-1.5 rounded-full bg-[#4A6B87]/75"
             title={COUPLE_CONFIG.authors.efe.name}
           />
-          <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-[#F4EFE6]/[0.46]">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-[#2B1D22]/75">
             Birlikte geçen {daysTogether} gün
           </p>
           <span
             aria-hidden="true"
-            className="h-1 w-1 rounded-full bg-[#E8B86D]/75"
+            className="h-1.5 w-1.5 rounded-full bg-[#9A6B26]/80"
             title={COUPLE_CONFIG.authors.isil.name}
           />
         </div>

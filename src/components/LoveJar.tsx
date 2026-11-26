@@ -465,7 +465,7 @@ export const LoveJar: React.FC<LoveJarProps> = ({
         }
         whileHover={prefersReducedMotion ? undefined : { scale: 1.018 }}
         whileTap={prefersReducedMotion ? undefined : { scale: 0.982 }}
-        className="group relative block w-[min(48vw,208px)] aspect-[300/340] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B1D22]/45 focus-visible:ring-offset-4 focus-visible:ring-offset-[#D9B6BE] sm:w-[min(36vw,295px)] md:w-[min(35vw,335px)] lg:w-[min(42dvh,390px)]"
+        className="group relative block w-[min(45vw,182px)] aspect-[300/340] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B1D22]/45 focus-visible:ring-offset-4 focus-visible:ring-offset-[#D9B6BE] sm:w-[min(36vw,300px)] md:w-[min(36vw,350px)] lg:w-[min(46dvh,430px)]"
         style={{ transformOrigin: '50% 82%' }}
       >
         {/* Kalp kavanoz arka cam dolgu katmanı (ışık kürelerinin parlaması için derin dumanlı gül tonu) */}

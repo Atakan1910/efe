@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { BookOpen, Feather, Volume2, VolumeX, Wind } from 'lucide-react';
 import { AddNoteModal } from './components/AddNoteModal';
 import { ArchiveDrawer } from './components/ArchiveDrawer';
@@ -23,8 +24,10 @@ export function App() {
   const [isSoundOn, setIsSoundOn] = useState(false);
 
   const [stirTick, setStirTick] = useState(0);
+  const [burstTick, setBurstTick] = useState(0);
   const [risingOrb, setRisingOrb] = useState<{ id: string; author: AuthorId } | null>(null);
   const [droppingOrbAuthor, setDroppingOrbAuthor] = useState<AuthorId | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const recentIdsRef = useRef<string[]>([]);
   const drawTimerRef = useRef<number | null>(null);
@@ -86,6 +89,7 @@ export function App() {
 
     setSelectedNoteId(null);
     setRisingOrb({ id: chosen.id, author: chosen.author });
+    setBurstTick((prev) => prev + 1);
     soundEngine.playDrawChime(chosen.author);
 
     drawTimerRef.current = window.setTimeout(() => {
@@ -108,6 +112,7 @@ export function App() {
 
   const handleStirJar = useCallback(() => {
     setStirTick((prev) => prev + 1);
+    setBurstTick((prev) => prev + 1);
     soundEngine.playStirChimes();
   }, []);
 
@@ -139,6 +144,7 @@ export function App() {
 
       setIsAddModalOpen(false);
       setDroppingOrbAuthor(author);
+      setBurstTick((prev) => prev + 1);
       soundEngine.playDropChime(author);
 
       if (dropTimerRef.current) window.clearTimeout(dropTimerRef.current);
@@ -184,11 +190,11 @@ export function App() {
   const isJarUncorked = Boolean(risingOrb || droppingOrbAuthor || selectedNote);
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden px-3 py-4 sm:px-8 sm:py-6">
-      <BackgroundAtmosphere />
+    <div className="relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden px-2 py-4 sm:px-6 sm:py-6 lg:px-10">
+      <BackgroundAtmosphere burstTrigger={burstTick} />
 
       {/* Üst Kısım: Minimal Başlık ve Sağ Üst İkonlar */}
-      <header className="relative z-20 mx-auto flex w-full max-w-6xl items-start justify-between gap-3">
+      <header className="relative z-20 mx-auto flex w-full max-w-[1520px] items-start justify-between gap-3 px-1">
         <div>
           <h1 className="font-serif text-[1.45rem] font-normal leading-none tracking-[0.04em] text-[#2B1D22] sm:text-[1.85rem]">
             Işık Kavanozu
@@ -245,15 +251,21 @@ export function App() {
 
       {/* Merkez: Solda Kocaman Efe, Ortada Kalp Kavanoz, Sağda Kocaman Işıl */}
       <main className="relative z-10 flex min-h-0 flex-1 items-center justify-center py-1">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-center gap-2 sm:gap-6 md:gap-10 lg:gap-14">
-          {/* Sol: Efe */}
+        <div className="mx-auto flex w-full max-w-[1520px] items-center justify-center gap-2 sm:gap-5 md:gap-8 lg:gap-12">
+          {/* Sol: Dev Efe */}
           <div className="flex flex-1 flex-col items-end justify-center text-right">
-            <span className="font-serif text-[clamp(2.1rem,7.2vw,6.8rem)] font-normal leading-[0.9] tracking-[0.03em] text-[#2B1D22] drop-shadow-[0_2px_14px_rgba(255,245,247,0.38)] select-none">
+            <motion.span
+              initial={prefersReducedMotion ? undefined : { opacity: 0, x: -18 }}
+              animate={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+              className="font-serif text-[clamp(2.65rem,11.2vw,11.25rem)] font-normal leading-[0.86] tracking-[0.02em] text-[#2B1D22] drop-shadow-[0_4px_22px_rgba(255,247,249,0.5)] select-none"
+            >
               {COUPLE_CONFIG.authors.efe.name}
-            </span>
+            </motion.span>
             <span
               aria-hidden="true"
-              className="mt-1.5 h-[2px] w-[min(10vw,56px)] rounded-full bg-[#4A6B87]/65 sm:mt-3"
+              className="mt-2 h-[2.5px] w-[min(14vw,96px)] rounded-full bg-gradient-to-l from-[#4A6B87]/80 to-transparent sm:mt-4"
             />
           </div>
 
@@ -268,14 +280,20 @@ export function App() {
             onJarClick={handleDrawNote}
           />
 
-          {/* Sağ: Işıl */}
+          {/* Sağ: Dev Işıl */}
           <div className="flex flex-1 flex-col items-start justify-center text-left">
-            <span className="font-serif text-[clamp(2.1rem,7.2vw,6.8rem)] font-normal leading-[0.9] tracking-[0.03em] text-[#2B1D22] drop-shadow-[0_2px_14px_rgba(255,245,247,0.38)] select-none">
+            <motion.span
+              initial={prefersReducedMotion ? undefined : { opacity: 0, x: 18 }}
+              animate={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+              className="font-serif text-[clamp(2.65rem,11.2vw,11.25rem)] font-normal leading-[0.86] tracking-[0.02em] text-[#2B1D22] drop-shadow-[0_4px_22px_rgba(255,247,249,0.5)] select-none"
+            >
               {COUPLE_CONFIG.authors.isil.name}
-            </span>
+            </motion.span>
             <span
               aria-hidden="true"
-              className="mt-1.5 h-[2px] w-[min(10vw,56px)] rounded-full bg-[#9A6B26]/70 sm:mt-3"
+              className="mt-2 h-[2.5px] w-[min(14vw,96px)] rounded-full bg-gradient-to-r from-[#9A6B26]/80 to-transparent sm:mt-4"
             />
           </div>
         </div>

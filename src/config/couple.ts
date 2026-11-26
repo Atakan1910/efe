@@ -38,6 +38,16 @@ export const COUPLE_CONFIG = {
 
   /** İkincil vurgu ve mum mühür rengi */
   accentColor: '#B86B63',
+
+  /** Çiftin şarkısı ve plak etiketi bilgileri */
+  song: {
+    artist: 'İsmail YK',
+    title: 'Seviyorum Seni',
+    editionLabel: 'Özel Baskı · 33⅓ RPM',
+    youtubeId: 'rUKMIsDOT4Y',
+    youtubeUrl: 'https://www.youtube.com/watch?v=rUKMIsDOT4Y',
+    spotifyUrl: 'https://open.spotify.com/search/%C4%B0smail%20YK%20Seviyorum%20Seni',
+  },
 } as const;
 
 /**

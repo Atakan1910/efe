@@ -6,6 +6,7 @@ import { ArchiveDrawer } from './components/ArchiveDrawer';
 import { BackgroundAtmosphere } from './components/BackgroundAtmosphere';
 import { LoveJar } from './components/LoveJar';
 import { NoteCardModal } from './components/NoteCardModal';
+import { VinylPlayer } from './components/VinylPlayer';
 import { COUPLE_CONFIG, getDaysTogether } from './config/couple';
 import type { AuthorId, LoveNote } from './types/note';
 import { soundEngine } from './utils/sound';
@@ -325,6 +326,12 @@ export function App() {
             <Wind className="h-4 w-4" strokeWidth={1.6} />
           </button>
         </div>
+
+        {/* Plak Çalar: Masaüstünde sol alt köşede, mobilde alt çubukta */}
+        <VinylPlayer
+          daysTogether={daysTogether}
+          onVinylAction={() => setBurstTick((prev) => prev + 1)}
+        />
 
         {/* İlişki sayacı */}
         <div className="flex items-center gap-3 text-center">
